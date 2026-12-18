@@ -136,25 +136,26 @@ main { max-width: 1020px; margin: 0 auto; }
   margin-bottom: 18px;
 }
 
-/* خلفية شفافة ومتناسقة مع ألوان الموقع لصفحة السكن */
+/* خلفية صفحة السكن: تمتد بعرض الشاشة خلف المحتوى مثل التصميم المرجعي */
 #dorm.dorm-bg-panel {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  isolation: isolate;
   border-color: rgba(56, 229, 125, .38);
-  /* صورة مبنى السكن مع طبقة كحلية شفافة متناسقة مع ألوان الموقع */
-  background:
-    linear-gradient(165deg, rgba(4, 12, 31, .60), rgba(10, 24, 58, .48) 55%, rgba(4, 12, 31, .66)),
-    url("photo2.webp") center / cover no-repeat;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
 }
 #dorm.dorm-bg-panel::before {
   content: '';
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  inset: 106px 0 30px;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   background:
-    radial-gradient(850px 380px at 50% 0%, rgba(30, 91, 255, .20), transparent 70%),
-    radial-gradient(600px 320px at 15% 100%, rgba(37, 211, 102, .12), transparent 65%);
+    linear-gradient(165deg, rgba(4, 12, 31, .70), rgba(10, 24, 58, .62) 55%, rgba(4, 12, 31, .76)),
+    url("photo2.webp") center 52% / cover no-repeat;
 }
 #dorm.dorm-bg-panel > * {
   position: relative;
